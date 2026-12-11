@@ -1,179 +1,170 @@
-/* Cyber Phase 9: Threat Intelligence & Network Defense (Weeks 17-18)
-   Know your adversaries, and watch the wire at scale. Legal, open-source intel only. */
+/* Cyber Phase 9: Capstone & an Offensive-Security Career (Weeks 16-17)
+   Prove mastery end to end on an authorised lab, then plan a legal ethical-hacking career.
+   The rule throughout: only ever test systems you own or are given written permission to test. */
 export default {
 
-/* ---------- Week 17: Cyber threat intelligence ---------- */
+/* ---------- Week 16: Full-scope capstone engagement and reporting ---------- */
+"w16-1": {
+ m: "Sixteen weeks in, you do the whole thing yourself: scope, attack, defend, report. This is the job.",
+ e: "Your capstone is a complete engagement on an authorised lab (ideally the Active Directory lab you built, which mimics a real organisation). Today you plan it like a professional: define the scope and objectives, write the rules of engagement and authorisation (yes, even for your own lab, to cement the habit), set up your note-taking and evidence workflow, and establish the methodology you'll follow. A well-planned engagement is half the battle and the mark of a professional.",
+ k: ["Define scope, objectives and rules of engagement before any testing", "Even on your own lab, write the authorisation, the habit is the point", "Set up structured note-taking and an evidence workflow up front", "Follow a methodology: recon, enumerate, exploit, escalate, pivot, document", "Plan how you'll show both the attack and its detection/prevention"],
+ t: ["Choose your capstone target (ideally your AD lab) and define its scope", "Write the rules of engagement and authorisation", "Set up your evidence and note-taking workflow", "State the methodology and objectives for the engagement", "Plan to capture, for each finding, both the attack and the defence"],
+ note: "Run the capstone only on a lab you own or a sandboxed, authorised environment. Define scope and authorisation before you start.",
+ q: [["Why define scope and rules of engagement even for your own lab?", "To build the professional reflex of never testing without clear authorisation and boundaries, so that on real engagements it's automatic and you never stray out of scope, the behaviour that keeps testing legal."],
+     ["What does good engagement planning include?", "Defined scope and objectives, rules of engagement and authorisation, an evidence and note-taking workflow, a methodology to follow, and a plan to document both attack paths and their remediation/detection."]],
+ x: ["Diving into testing with no scope, plan or evidence workflow", "Testing anything outside your own lab or an authorised environment"],
+ d: "You have a planned capstone: scope, authorisation, methodology and evidence workflow ready.",
+ min: 60
+},
+"w16-2": {
+ m: "Now execute the full attack chain you've trained for, methodically, on your authorised lab.",
+ e: "Today you run the engagement: reconnaissance and enumeration, finding and exploiting a weakness for initial access, escalating privileges, and (in an AD lab) moving toward domain compromise, documenting every step with evidence as you go. This brings together Phases 3 through 6 into one coherent attack narrative. The discipline, enumerate thoroughly, verify before exploiting, record everything, is exactly what separates a professional engagement from random poking.",
+ k: ["Execute methodically: recon, enumerate, exploit, escalate, pivot", "Document each step with evidence (commands, output, screenshots) in real time", "Verify before exploiting; stay within your defined scope", "In an AD lab, chain toward domain compromise as a realistic goal", "The output is a clear, reproducible attack narrative"],
+ t: ["Run recon and thorough enumeration of your capstone target", "Gain initial access through a verified weakness, documenting it", "Escalate privileges and (in AD) pivot toward domain control", "Capture evidence at every step", "Keep your notes organised into a reproducible narrative"],
+ note: "Execute only within your authorised lab scope.",
+ q: [["What does a professional attack narrative look like?", "A clear, reproducible, evidence-backed sequence from initial access through escalation and pivoting to the objective, each step justified and documented, so a reader could follow or repeat it and understand the impact."],
+     ["Why document in real time during an engagement?", "Because details are lost quickly; real-time evidence capture ensures accuracy, reproducibility, scope compliance, and a complete record for the report, rather than reconstructing from memory later."]],
+ x: ["Rushing to exploit before thorough enumeration", "Poor real-time documentation, leading to gaps in the report"],
+ d: "You've executed the engagement's attack chain on your lab with full, evidence-backed documentation.",
+ min: 120
+},
+"w16-3": {
+ m: "A great engagement shows both sides: here's how I got in, and here's exactly how you'd have stopped me.",
+ e: "What makes you valuable isn't just breaking in, it's turning the engagement into defence. Today you go back through each step of your attack and document how it could have been detected (which log, which SIEM rule, which ATT&CK technique) and prevented (which control, config or patch). This dual view, offence paired with defence, is what organisations and national-security teams actually need, and it's the difference between a report that impresses and one that just lists problems.",
+ k: ["For each attack step: how would it be detected, and how prevented?", "Detection: the log source, the signal, the ATT&CK technique, the rule", "Prevention: the control, configuration, patch or design change", "This dual view is the real value of an engagement", "It directly maps your offensive findings to defensive action"],
+ t: ["List every step of your attack chain", "For each, write how a defender would detect it (source + technique)", "For each, write the specific prevention/control", "Map the steps to MITRE ATT&CK techniques", "Prioritise the defences by impact (which breaks the chain)"],
+ q: [["Why pair every finding with both detection and prevention?", "Because the goal of an assessment is to improve security; showing how each step is detected and prevented turns an attack story into an actionable defensive roadmap, which is what clients and employers value most."],
+     ["How do you prioritise remediation from an engagement?", "By impact and by what breaks the attack chain earliest or most broadly, fixing the step that most reduces risk first, while also addressing quick wins and defence-in-depth measures."]],
+ x: ["A report that lists attacks but no detections or prevention", "Treating detection and prevention as optional extras"],
+ d: "You've mapped each attack step to its detection and prevention, prioritised by impact.",
+ min: 90
+},
+"w16-4": {
+ m: "The report is the product you deliver. Clear communication is as important as the hacking itself.",
+ e: "You now write the professional penetration-test report: an executive summary (business risk in plain language for leadership), scope and methodology, detailed findings each with severity, impact, reproduction and remediation, and an evidence appendix. Mapping findings to a framework (NIST CSF or MITRE ATT&CK) adds credibility. A brilliant engagement that nobody can understand or act on is wasted; the report is where your work becomes impact.",
+ k: ["Report structure: exec summary, scope/methodology, findings, remediation, appendix", "Executive summary: risk and business impact in plain language", "Each finding: severity, impact, reproduction, remediation", "Map findings to NIST CSF / ATT&CK for credibility and clarity", "Write for two audiences: leadership and the technical team"],
+ t: ["Write the executive summary of your capstone in plain language", "Document each finding with severity, impact, reproduction and fix", "Assign and justify risk ratings", "Map findings to a framework (NIST CSF / ATT&CK)", "Assemble the full report with an evidence appendix"],
+ q: [["What sections does a penetration-test report contain?", "An executive summary for leadership, scope and methodology, detailed findings (each with severity, impact, reproduction and remediation), and appendices with evidence, often mapped to a framework like NIST CSF or ATT&CK."],
+     ["Why is the executive summary so important?", "It communicates overall risk and business impact to decision-makers who won't read the technical detail but control priorities and budget for remediation."]],
+ x: ["Only technical detail, no executive summary", "Findings without justified severity or actionable remediation"],
+ d: "You've written a complete, framework-mapped penetration-test report from your capstone.",
+ min: 120
+},
+"w16-5": {
+ m: "Polish and publish. A capstone nobody sees can't open a door; a polished one opens many.",
+ e: "Today you refine the report and publish it as a portfolio piece: proofread, make the findings and visuals clear, redact anything that shouldn't be public, and present it where employers will see it (a blog, GitHub, or a write-up site). A well-presented capstone, especially one on an AD lab with detection and prevention mapped, is concrete proof of end-to-end skill and a standout in applications, including for government and defence roles that value demonstrated capability.",
+ k: ["Proofread and polish; clarity and professionalism matter", "Redact anything sensitive before publishing", "Publish where employers look: blog, GitHub, write-up platforms", "A capstone with attack + detection + prevention stands out", "This is portfolio gold for serious security roles"],
+ t: ["Proofread and polish the report for clarity and professionalism", "Redact anything that shouldn't be public", "Add clear visuals (diagrams, attack-path graph) where helpful", "Publish it as a portfolio write-up", "Write a short summary post linking to it"],
+ q: [["What makes a capstone report stand out to employers?", "End-to-end execution on a realistic target, clear writing with an executive summary, findings paired with detection and prevention, framework mapping, and professional presentation, demonstrating both technical skill and communication."],
+     ["Why publish your security work?", "Visible, well-presented work is concrete proof of capability that employers, including government and defence, weigh heavily, especially for candidates without prior formal experience."]],
+ x: ["Leaving a great report unpublished", "Publishing sensitive details without redaction"],
+ d: "Your capstone report is polished, redacted and published as a portfolio piece.",
+ min: 60
+},
+"w16-6": {
+ m: "Step back and see how far you've come, and turn the whole journey into a single, powerful story.",
+ e: "You've covered the full offensive arc: foundations and a legal lab, networking and Linux, reconnaissance, web application hacking, system exploitation and privilege escalation, Windows and Active Directory, wireless, and mobile (Android and iOS). Today you consolidate: review what you've built, identify your strengths, and craft the story you'll tell in interviews, who you are, what you can do (with your capstone as proof), and where you're going. This narrative, backed by real work, is what converts skill into opportunity.",
+ k: ["You've built a complete offensive skill set, each attack paired with its fix", "Consolidate your portfolio: capstone, write-ups, detections, lab work", "Identify your strengths and the specialisation that excites you", "Craft your interview story: background, proof, direction", "Real work beats claims, your artefacts are the evidence"],
+ t: ["Review and list everything you've built across the course", "Identify your strongest areas and what you enjoyed most", "Draft your 90-second 'tell me about yourself' for security roles", "Note your proof points (capstone, detections, DFIR case, etc.)", "Pick the offensive specialisation you'll plan your certifications around next"],
+ q: [["Tell me about your path into cybersecurity.", "A structured, hands-on journey from fundamentals through recon, web, system and Active Directory exploitation, wireless and mobile hacking, all in legal labs, proven by concrete artefacts (a full capstone penetration-test report and lab write-ups), aimed at a hands-on offensive security role."],
+     ["How do you demonstrate skill without prior job experience?", "With a visible body of real work: a capstone penetration-test report, lab and CTF write-ups, HackTheBox/TryHackMe progress and in-scope bug-bounty findings, plus relevant certifications, concrete evidence of capability."]],
+ x: ["Underselling the breadth and depth you've actually built", "A story with no concrete proof points"],
+ d: "You've consolidated your portfolio and can tell a compelling, evidence-backed security story.",
+ min: 60
+},
+"w16-p": {
+ m: "Deliver the masterpiece: a complete, published engagement report that proves you can do the whole job.",
+ e: "Your capstone deliverable is the finished, published penetration-test report on your authorised lab (ideally your AD environment): scope to remediation, every finding paired with detection and prevention, mapped to a framework, professionally written and presented. This single artefact demonstrates the full arc of the masterclass, offence understood deeply, defence built from it, and the ability to communicate, and is the centrepiece of your security portfolio.",
+ k: ["A complete, published engagement report on an authorised lab", "Full chain: recon to objective, with evidence", "Every finding paired with detection and prevention, framework-mapped", "Professional writing and presentation", "The centrepiece of your portfolio"],
+ t: ["Finalise the full report (exec summary to appendix)", "Confirm every finding has detection + prevention + framework mapping", "Ensure the attack narrative is clear and reproducible", "Publish it (redacted) as your portfolio centrepiece", "Share it with a short summary of what it demonstrates"],
+ note: "The capstone targets only a lab you own or an authorised environment.",
+ q: [["Walk me through your capstone engagement.", "I scoped and authorised the engagement, performed recon and enumeration, gained initial access, escalated privileges and pivoted toward the objective (e.g. domain compromise in my AD lab), documenting with evidence; then I mapped each step to its detection and prevention and a framework, and delivered a professional report with an executive summary and prioritised remediation."],
+     ["What does this capstone prove about you?", "That I can run an engagement end to end, think as both attacker and defender, map findings to detection, prevention and frameworks, and communicate clearly to technical and non-technical audiences, the full professional skill set."]],
+ x: ["An incomplete report or one without detection/prevention", "Not publishing the finished work"],
+ d: "Your complete, published capstone engagement report is live as your portfolio centrepiece.",
+ min: 180
+},
+
+/* ---------- Week 17: Certifications, specialisation and an ethical-hacking career ---------- */
 "w17-1": {
- m: "Defending blind is exhausting. Threat intelligence tells you who's coming, how, and what to watch for.",
- e: "Cyber threat intelligence (CTI) is knowledge about adversaries, their motives, methods and infrastructure, turned into decisions and defences. It comes in three levels: strategic (big-picture risk for leadership), operational (campaigns and who's targeting your sector), and tactical (specific IOCs and techniques for the SOC). Good intelligence focuses defence where it matters instead of guarding everything equally. For national-security work especially, understanding adversaries is central, so you'll learn to produce and use intel from legal, open sources.",
- k: ["CTI = evidence-based knowledge about threats that drives decisions", "Strategic (leadership), operational (campaigns/sectors), tactical (IOCs/TTPs)", "Intelligence must be actionable: it should change a decision or a detection", "The intelligence cycle: direction, collection, analysis, dissemination, feedback", "Use only legal, open or authorised sources, and respect privacy and law"],
- t: ["Define the three levels of threat intelligence with an example of each", "Explain the intelligence cycle in your own words", "Describe how tactical intel feeds a SOC's detections", "Note why intel must be actionable to be worth producing", "List legal, open sources of threat intelligence"],
- note: "Gather intelligence only from legal, open, or authorised sources. Do not collect private data on individuals or probe systems to 'gather intel'.",
- q: [["What are the three levels of threat intelligence?", "Strategic (high-level risk and trends for decision-makers), operational (adversary campaigns and who's targeting a sector), and tactical (specific IOCs and techniques the SOC can act on immediately)."],
-     ["What makes threat intelligence actionable?", "It must inform a specific decision or defensive action, like a new detection, a patch priority or a leadership risk decision, rather than being interesting but unusable."]],
- x: ["Collecting intel that never changes a decision or detection", "Sourcing 'intel' through illegal access or private-data collection"],
- d: "You can explain the levels and cycle of threat intelligence and what makes it actionable.",
- min: 50
+ m: "You've tasted every part of the attack surface. Now choose where to go deep, because specialists get hired.",
+ e: "The course deliberately spanned web, systems, Active Directory, wireless and mobile so you could feel each area and find what fits you. Real offensive careers specialise: network/infrastructure pentesting, web application security, Active Directory / internal red teaming, mobile security research (Android and iOS), or bug-bounty hunting. Each is in demand. Today you pick a primary specialisation (and maybe a secondary) from what you enjoyed and did well, and that choice shapes your certification and job plan.",
+ k: ["Offensive specialisations: network, web, AD/red team, mobile, bug bounty", "Specialists are hired faster than generalists", "Choose from what you enjoyed and were good at", "Mobile security research is a fast-growing, under-supplied niche", "Your specialisation drives your cert and portfolio choices"],
+ t: ["List the areas you covered and rate your enjoyment and skill in each", "Pick a primary offensive specialisation (and optional secondary)", "Find 3 job listings in that specialisation and note the required skills", "List the gaps between those requirements and your current skills", "Write a one-line goal for the next 90 days"],
+ q: [["What are the main offensive security specialisations?", "Network/infrastructure penetration testing, web application security, Active Directory / internal red teaming, mobile (Android/iOS) security research, and bug-bounty hunting, each a distinct, in-demand path."],
+     ["Why specialise instead of staying a generalist?", "Employers hire for depth in the role they need filled; a demonstrable specialisation (with proof) makes you the obvious candidate, while breadth still helps you reason across the whole attack chain."]],
+ x: ["Trying to be expert in everything at once", "Choosing a specialisation with no interest in the day-to-day work"],
+ d: "You've chosen an offensive specialisation and identified the skills gap to close.",
+ min: 60
 },
 "w17-2": {
- m: "Not all indicators are equal. The Pyramid of Pain shows which ones actually hurt an attacker.",
- e: "Intelligence distinguishes IOCs (atomic indicators: hashes, IPs, domains) from TTPs (Tactics, Techniques and Procedures: how an adversary operates). The Pyramid of Pain ranks these by how much it costs an attacker when you detect on them: blocking a hash is trivial for them to bypass, but detecting their techniques forces them to change how they work. Mature defence and intel therefore prioritise TTPs, mapped to MITRE ATT&CK, over throwaway indicators. This idea shapes everything from detection to intel sharing.",
- k: ["IOCs: atomic artefacts (hashes, IPs, domains). TTPs: how the adversary operates", "Pyramid of Pain: hashes (easy to change) up to TTPs (costly to change)", "Detecting on TTPs forces attackers to retool, which is expensive for them", "Map TTPs to MITRE ATT&CK for a shared, durable language", "Prioritise durable intel (behaviour) over perishable intel (indicators)"],
- t: ["Draw the Pyramid of Pain and label each level's cost to the attacker", "Give an example IOC and an example TTP for the same threat", "Explain why TTP-based detection is more durable", "Map a threat's TTPs to ATT&CK technique IDs", "Describe how you'd prioritise indicators by durability"],
- q: [["What is the Pyramid of Pain?", "A model ranking indicator types by how much pain detecting on them causes an attacker, from trivial (hashes, IPs) to very costly (tools and TTPs). It argues for prioritising detection of behaviours over easily changed atomic indicators."],
-     ["What's the difference between IOCs and TTPs?", "IOCs are specific observable artefacts (hashes, IPs, domains) that are easy to change; TTPs describe how an adversary operates (tactics, techniques, procedures), which is harder to change and therefore more valuable to detect."]],
- x: ["Building defence only on perishable atomic indicators", "Ignoring ATT&CK mapping that makes TTP intel shareable"],
- d: "You can apply the Pyramid of Pain and prioritise TTP-based intelligence mapped to ATT&CK.",
- min: 50
+ m: "The right certification proves your chosen specialisation to employers and ATS filters alike.",
+ e: "Certifications open doors, especially early. Match the cert to your path: OSCP for network/infra and general pentesting (hands-on, respected), eWPT/Burp Suite Certified Practitioner for web, OSEP/CRTP for Active Directory and red teaming, and mobile-focused certs (eMAPT) or the OWASP MASVS/MASTG body of knowledge for mobile. CEH is widely recognised by HR filters. Today you plan which to pursue, in what order, and budget the time and cost. A practical, exam-by-doing cert beats a multiple-choice one for demonstrating real skill.",
+ k: ["Match the cert to your specialisation, not hype", "Hands-on exams (OSCP, eMAPT, OSEP) prove real skill", "CEH/Security+ pass many HR/ATS filters", "Mobile path: eMAPT, grounded in OWASP MASVS/MASTG", "Plan order, time and cost realistically"],
+ t: ["Shortlist 2 certifications aligned to your specialisation", "Read each exam's format, cost and prerequisites", "Pick the first one and set a target date", "Build a weekly study plan toward it", "Note the free resources that map to its syllabus"],
+ note: "Every practice environment for a cert is a legal lab or the provider's own range. Never practise cert techniques on systems you don't own or aren't authorised to test.",
+ q: [["Which certification suits a hands-on ethical hacker?", "OSCP is the most respected entry-to-intermediate hands-on pentesting cert; for web, the Burp Suite Certified Practitioner or eWPT; for Active Directory/red team, CRTP or OSEP; for mobile, eMAPT with the OWASP MASTG."],
+     ["Why prefer practical exams over multiple-choice ones?", "Because exploiting real machines under time pressure demonstrates genuine capability, which employers trust far more than a theory exam, though a recognised theory cert can still help pass HR filters."]],
+ x: ["Collecting certs with no hands-on skill behind them", "Chasing an expensive cert before you're ready"],
+ d: "You have a concrete, dated certification plan matched to your specialisation.",
+ min: 60
 },
 "w17-3": {
- m: "Behind attacks are actors with patterns. Tracking them, carefully, lets defenders anticipate instead of react.",
- e: "Threat actors (criminal groups, hacktivists, state-linked campaigns) have recognisable patterns of techniques, targets and infrastructure. Intelligence teams track these as 'threat actors' or 'campaigns', using ATT&CK to describe their behaviour. Attribution, naming who is behind an attack, is genuinely hard and often uncertain, so professionals express confidence carefully and avoid overclaiming. You'll study how actors are tracked (from public reporting only) and why anticipating a known actor's playbook is powerful for defence.",
- k: ["Actors/campaigns have consistent TTPs, targets and infrastructure patterns", "ATT&CK groups document publicly reported actor behaviours", "Attribution is hard and uncertain; state confidence, avoid overclaiming", "Knowing a relevant actor's playbook lets you pre-position defences", "Use only public, legal reporting, and be careful and ethical"],
- t: ["Read a public ATT&CK 'Group' profile and note its common techniques", "Explain why attribution is difficult and often uncertain", "Describe how knowing an actor's TTPs helps a defender prepare", "Note the ethical and accuracy risks of overclaiming attribution", "Pick an actor relevant to a sector and list defences against its top TTPs"],
- note: "Study actors only through public, legal reporting. Do not attempt to investigate or contact real threat actors or access their infrastructure.",
- q: [["Why is attribution difficult in cyber?", "Attackers use shared tools, borrowed infrastructure, false flags and others' techniques, so evidence is ambiguous. Responsible analysts express attribution with explicit confidence levels rather than certainty."],
-     ["How does knowing a threat actor's TTPs help defenders?", "If an actor is likely to target your sector, you can pre-position detections and defences for the specific techniques they favour, anticipating their playbook instead of reacting after the fact."]],
- x: ["Treating attribution as certain", "Attempting to 'investigate' real actors beyond public reporting"],
- d: "You can describe how actors are tracked via TTPs and why attribution demands caution.",
- min: 50
+ m: "A public portfolio of real, legal work is the fastest way to prove you can actually do the job.",
+ e: "Employers trust artefacts over claims. Build a visible portfolio: your capstone report, write-ups of retired HackTheBox/TryHackMe machines and CTFs, lab builds (your AD domain, your mobile test setup), and, once you're ready, in-scope bug-bounty findings. Keep a clean GitHub and a simple blog. Write-ups show your methodology and communication, the two things that get you hired, and respecting disclosure rules (only retired boxes, only in-scope targets) itself signals professionalism.",
+ k: ["Artefacts beat claims: show, don't tell", "Publish capstone + machine/CTF write-ups + lab builds", "Only write up retired boxes and in-scope, disclosed findings", "A clean GitHub and a simple blog are enough", "Write-ups prove methodology and communication"],
+ t: ["Set up a GitHub profile and a simple blog or write-up site", "Publish your capstone report (redacted) as the centrepiece", "Write up 2 retired lab machines, showing your methodology", "Add your lab-build notes (AD, mobile test setup) as guides", "Link it all from a short, clear profile README"],
+ note: "Only publish write-ups of retired/official lab machines, CTFs, or findings you are authorised to disclose. Never publish details of unauthorised testing.",
+ q: [["How do you prove skill without job experience?", "With a visible body of legal work: a capstone penetration-test report, retired-machine and CTF write-ups, documented lab builds, and in-scope bug-bounty findings, concrete evidence of methodology, skill and communication."],
+     ["Why are write-ups valuable to employers?", "They reveal how you think and work through a problem and how clearly you communicate, which matter as much as the exploit itself, and they show you respect disclosure and scope rules."]],
+ x: ["An empty GitHub and no write-ups", "Publishing details of out-of-scope or unauthorised testing"],
+ d: "Your public portfolio is live, led by your capstone and two machine write-ups.",
+ min: 90
 },
 "w17-4": {
- m: "Intel at scale needs a system. Platforms like MISP and OpenCTI store, structure and share what you know.",
- e: "Threat-intelligence platforms (TIPs) like MISP and OpenCTI store indicators and relationships, structure them (often with standards like STIX), and let teams share intelligence, with communities and national CERTs. Feeds like AlienVault OTX provide community indicators. A TIP turns scattered notes into queryable, shareable intelligence that can feed detections automatically. You'll explore a TIP's concepts and see how structured intel flows from analysis to the SOC and out to partners.",
- k: ["TIPs (MISP, OpenCTI) store, structure and share indicators and relationships", "STIX/TAXII are common standards for representing and transporting intel", "Feeds (e.g. OTX) supply community indicators to enrich your data", "A TIP can push intel into SIEM detections automatically", "Sharing (with CERTs/communities) multiplies everyone's defence"],
- t: ["Explore MISP or OpenCTI concepts (events, attributes, relationships)", "Explain what STIX and TAXII are for", "Describe how a TIP feeds detections into a SIEM", "Look at an open feed (e.g. OTX) and the indicators it provides", "Note how sharing intel with CERTs strengthens collective defence"],
- q: [["What is a threat-intelligence platform?", "A system like MISP or OpenCTI that stores, structures and correlates threat indicators and relationships, often using standards like STIX, and enables sharing with communities and feeding intel into detection tools."],
-     ["What are STIX and TAXII?", "STIX is a standardised format for representing threat intelligence (indicators, actors, relationships); TAXII is a protocol for transporting it between parties, enabling automated, interoperable intel sharing."]],
- x: ["Hoarding intel instead of sharing within legal/community norms", "Treating a TIP as a database dump rather than structured, related intel"],
- d: "You can explain how a threat-intelligence platform structures, shares and operationalises intel.",
- min: 50
+ m: "Bug bounties turn practice into real, legal, paid experience, if you stay strictly in scope.",
+ e: "Bug-bounty platforms (HackerOne, Bugcrowd) authorise testing of specified in-scope assets under published rules, often with a safe-harbour promise for good-faith research. This is where you apply web and mobile skills on real targets, legally. Today you learn to read a program's scope and rules before touching anything, pick a beginner-friendly program, and understand the responsible-disclosure workflow. Out-of-scope testing, even on a bounty target, is a crime, so scope discipline is the whole game.",
+ k: ["Bounty programs authorise only specified in-scope assets", "Always read scope + rules + safe-harbour before testing", "Start with beginner-friendly, wide-scope programs", "Responsible disclosure: report privately, don't exploit further", "Out-of-scope testing is illegal, bounty or not"],
+ t: ["Create accounts on HackerOne and Bugcrowd and read their guidelines", "Pick one beginner-friendly program and read its scope in full", "Write down exactly what is in and out of scope for it", "Map which of your skills apply to that program", "Draft a template for a clear, reproducible bug report"],
+ note: "On any real program, test only in-scope assets, strictly under the program's rules. Anything outside the authorised scope is unlawful.",
+ q: [["What makes bug-bounty testing legal?", "The program's explicit authorisation of specified in-scope assets under published rules, often with a safe-harbour clause, testing anything outside that scope remains unauthorised access and a crime."],
+     ["What is responsible disclosure?", "Reporting a vulnerability privately to the owner (or via the program), giving them time to fix it, and not exploiting it further or disclosing it publicly without permission."]],
+ x: ["Testing assets that aren't in scope", "Escalating or exfiltrating data beyond proving the bug"],
+ d: "You can read a bounty program's scope and have a disclosure-ready report template.",
+ min: 75
 },
 "w17-5": {
- m: "Raw intel is trivia until it changes a detection or a priority. Operationalising is where it earns its keep.",
- e: "The real value of intelligence is when it drives action: new detections for an actor's TTPs, patch priorities based on actively exploited vulnerabilities, blocking known-bad infrastructure, and briefing leadership on relevant risk. You'll practise taking a piece of intel and turning it into concrete outputs for different audiences: a SOC detection, a prioritised action, and a one-line risk statement for a manager. This closes the loop from knowing to doing, the mark of a useful intel function.",
- k: ["Operationalise intel: detections, patch priorities, blocks, leadership briefings", "Match the output to the audience (tactical for SOC, strategic for leaders)", "Prioritise by relevance to your sector and active exploitation", "Feed TTPs into detection engineering; feed IOCs into blocking/enrichment", "Measure value by decisions and detections changed"],
- t: ["Take one intel item and write a SOC detection it would drive", "Write a patch/action priority it would change", "Write a one-line strategic risk statement for leadership from it", "Explain how you'd decide if the intel is relevant to your org", "Note how you'd measure the intel function's value"],
- q: [["How do you operationalise threat intelligence?", "Turn it into actions matched to the audience: tactical detections and blocks for the SOC, patch and control priorities for operations, and concise risk statements for leadership, prioritised by relevance and active exploitation."],
-     ["How do you judge whether intelligence is relevant to your organisation?", "Assess whether the actor/technique targets your sector, geography and technology stack, and whether it's actively exploited, so you focus effort on threats that realistically apply to you."]],
- x: ["Collecting intel that never changes a detection or decision", "Sending tactical indicator dumps to executives"],
- d: "You can turn a piece of intelligence into a detection, a priority and a leadership risk statement.",
+ m: "Offensive skill decays fast. A habit of continuous, legal practice is what keeps you employable.",
+ e: "The field moves constantly, new techniques, new platforms, new defences. The professionals who last build a learning habit: regular CTFs, new retired boxes, following researchers and advisories, and reading write-ups. Today you set up that routine so skill compounds instead of fading. Pick your platforms, your information sources, and a sustainable weekly cadence, all on legal targets.",
+ k: ["Skills fade without regular practice", "CTFs and retired boxes keep you sharp, legally", "Follow researchers, advisories and disclosure write-ups", "A sustainable weekly cadence beats bursts of cramming", "Learning in public (write-ups) compounds reputation"],
+ t: ["Pick your regular practice platforms (HTB, THM, PortSwigger, CTFs)", "Choose 5 researchers/sources to follow for new techniques", "Set a realistic weekly practice schedule and protect it", "Commit to writing up one machine or bug per month", "Join one community (forum/Discord) to learn and ask"],
+ q: [["How do you keep offensive skills current?", "A sustained habit of legal practice, CTFs, retired boxes, following researchers and advisories, and regular write-ups, so skill compounds instead of decaying as techniques and defences change."],
+     ["Why learn in public?", "Regular write-ups cement your own understanding, build a visible reputation and portfolio, and connect you to a community that accelerates your learning."]],
+ x: ["Stopping practice after the course", "Cramming in bursts instead of a steady cadence"],
+ d: "You have a sustainable weekly practice-and-learning routine on legal targets.",
  min: 45
 },
 "w17-6": {
- m: "A threat profile is intel made useful: who, how, and exactly what we'll do about it.",
- e: "A threat profile pulls everything together for one actor or threat relevant to your context: its goals, its TTPs (mapped to ATT&CK), its typical indicators, and, crucially, the detections and defences you'll put in place. Built only from public reporting, it's a genuine CTI deliverable and a strong portfolio piece. You'll assemble one and tie each TTP to a concrete detection, demonstrating the whole intel-to-defence chain.",
- k: ["A threat profile: goals, TTPs (ATT&CK-mapped), indicators, and defences", "Built from public, legal reporting only", "Every TTP tied to a concrete detection or control", "Written for both analysts and decision-makers", "A reusable, updatable intelligence product"],
- t: ["Choose a publicly documented actor/threat relevant to a sector", "Summarise its goals and map its TTPs to ATT&CK", "List its typical indicators and their durability", "For each key TTP, write a detection or control", "Assemble a concise threat profile document"],
- note: "Build the profile from public reporting only. Do not probe, contact or investigate real actors or their infrastructure.",
- q: [["What goes into a threat profile?", "The actor's or threat's objectives, its TTPs mapped to ATT&CK, its typical indicators, and the concrete detections and defences to counter it, built from public reporting and written for both technical and leadership audiences."],
-     ["Why tie each TTP to a detection?", "So the profile is actionable: it doesn't just describe the threat but specifies how you'll detect or prevent each technique, turning intelligence directly into defence."]],
- x: ["A profile that describes the threat but prescribes no defences", "Using non-public or illegally obtained information"],
- d: "You've built a public-source threat profile mapping TTPs to ATT&CK with a detection for each.",
- min: 50
+ m: "Pull it together into a plan: where you're going, how you'll prove it, and the first concrete steps.",
+ e: "You've chosen a specialisation, a certification, a portfolio and a practice habit. Today you turn them into a single 90-day plan with dates and milestones, and craft the interview story that ties your capstone and write-ups to the role you want. A plan with real artefacts behind it is what converts skill into a job offer, in pentesting, web or mobile security, or red teaming.",
+ k: ["A dated 90-day plan: cert milestone, portfolio pieces, applications", "Your interview story: who you are, proof, direction", "Artefacts (capstone, write-ups) are your evidence", "Target roles that match your specialisation", "Review and adjust the plan monthly"],
+ t: ["Write a 90-day plan with weekly milestones toward your goal", "Draft your 90-second 'tell me about yourself' for the role", "List your proof points (capstone, write-ups, CTFs, findings)", "Shortlist 10 target companies/roles and their requirements", "Set a monthly review date to adjust the plan"],
+ q: [["Tell me about your path into ethical hacking.", "A structured, hands-on journey from fundamentals through recon, web, system and Active Directory exploitation, wireless and mobile hacking, all in legal labs, proven by a full capstone report and public write-ups, aimed at a hands-on offensive-security role in my chosen specialisation."],
+     ["What's your plan to land your first role?", "A dated 90-day plan: finish a hands-on certification, publish portfolio write-ups, practise weekly on legal targets, gather in-scope bug-bounty experience, and apply to roles matching my specialisation, with my capstone as proof."]],
+ x: ["A vague goal with no dates or milestones", "A story with no concrete proof points"],
+ d: "You have a dated 90-day career plan and a tight, evidence-backed interview story.",
+ min: 60
 },
 "w17-p": {
- m: "Produce real intelligence: a threat profile that any SOC could act on tomorrow.",
- e: "Your project is a complete threat-intelligence profile of a publicly documented adversary or threat, built entirely from open sources: goals, TTPs mapped to ATT&CK, indicators classified by durability, and a detection or control for each key technique, plus a short strategic summary. It demonstrates the full CTI workflow and points toward threat-intel and national-CERT analyst roles.",
- k: ["A public-source threat profile for a relevant actor/threat", "TTPs mapped to ATT&CK; indicators classified by durability", "A detection or control per key TTP", "A strategic summary for leadership"],
- t: ["Select a publicly reported actor/threat relevant to a sector you care about", "Research it from open sources and map TTPs to ATT&CK", "Classify its indicators by durability (Pyramid of Pain)", "Write detections/controls for the key TTPs", "Produce the profile with a strategic summary and publish it"],
- note: "Use only public, legal sources; never probe or contact real actors.",
- q: [["Walk me through producing a threat profile.", "Set the requirement (which threat and why it's relevant), collect from open sources, analyse and map TTPs to ATT&CK, classify indicators by durability, derive detections and controls, and disseminate a profile with a strategic summary, all from legal public sources."],
-     ["Why is threat intelligence important for national security?", "Because defending critical infrastructure and government networks requires anticipating capable, persistent adversaries; good intelligence focuses limited defensive resources on the most relevant threats and techniques."]],
- x: ["A profile with no actionable detections", "Any use of non-public or illegally gathered information"],
- d: "You've produced an open-source threat profile with ATT&CK-mapped TTPs and a detection per technique.",
- min: 120
-},
-
-/* ---------- Week 18: Network security monitoring and defense ---------- */
-"w18-1": {
- m: "The network sees everything that moves. Monitoring it well is how you defend infrastructure at scale.",
- e: "Network Security Monitoring (NSM) is watching network traffic to detect and investigate threats. Where endpoint telemetry shows what ran on a host, the network shows what moved between hosts, out to the internet, and across segments, which is vital for catching lateral movement, C2 and exfiltration. NSM combines full packet capture, flow records, and alerts. For defending large organisations and national infrastructure, network visibility is indispensable, because you can't put an agent on everything.",
- k: ["NSM watches traffic to detect, investigate and respond to threats", "Three data types: full packet capture (PCAP), flow/connection logs, and alerts", "Network view catches lateral movement, C2 and exfiltration between hosts", "Complements endpoint telemetry; neither alone is enough", "Essential where you can't install agents (IoT, OT, unmanaged devices)"],
- t: ["Define the three NSM data types and what each is good for", "Explain what network data reveals that endpoint data can't", "Describe how C2 and exfiltration look in network data", "Note why NSM matters for devices you can't put agents on", "Sketch where you'd place sensors in a simple network"],
- q: [["What are the main data types in network security monitoring?", "Full packet capture (complete traffic for deep analysis), flow/connection records (metadata about who talked to whom), and alerts from signatures/analytics. Together they give breadth and depth of network visibility."],
-     ["Why is network monitoring essential even with good endpoint telemetry?", "Because not every device can run an agent (IoT, OT, unmanaged systems), and the network reveals cross-host behaviour, lateral movement, C2 and exfiltration, that endpoint data on a single host can't show."]],
- x: ["Relying only on endpoints and missing cross-host activity", "Capturing everything with no plan to analyse it"],
- d: "You can explain NSM, its data types, and what network visibility adds to endpoint telemetry.",
- min: 50
-},
-"w18-2": {
- m: "An IDS turns known-bad patterns into alerts. Suricata is the open-source engine that does it at scale.",
- e: "An Intrusion Detection/Prevention System (IDS/IPS) inspects traffic against signatures and rules, alerting (IDS) or blocking (IPS) on matches. Suricata is a powerful open-source engine used widely, including in large and government environments. You'll run Suricata in your lab, feed it traffic from your Kali attacks, and watch rules fire, learning how signature-based detection works, where it shines (known threats) and where it's blind (novel behaviour), which motivates combining it with behavioural monitoring.",
- k: ["IDS alerts on matches; IPS can block inline", "Suricata matches traffic against rulesets (signatures)", "Signatures catch known threats well but miss novel behaviour", "Rules describe the pattern, action, and metadata (including ATT&CK refs)", "Combine signatures with behavioural analytics for coverage"],
- t: ["Install Suricata in your lab with a community ruleset", "Generate attack traffic from Kali against a lab target", "Watch which rules fire and read the alerts", "Explain a signature's structure (action, header, options)", "Note what signature-based detection would miss and why"],
- c: `# Suricata on YOUR OWN lab network
-# run against a monitored interface, then generate attack traffic from Kali
-suricata -i eth0 -c /etc/suricata/suricata.yaml
-tail -f /var/log/suricata/fast.log     # watch alerts fire
-# a rule's shape: action proto src -> dst (msg; content; sid; metadata)`,
- note: "Run IDS/IPS and generate test traffic only on your own lab network.",
- q: [["What's the difference between an IDS and an IPS?", "An IDS (intrusion detection system) monitors traffic and alerts on matches; an IPS (intrusion prevention system) sits inline and can block the traffic. IPS adds prevention but risks blocking legitimate traffic on false positives."],
-     ["What are the limits of signature-based detection?", "It only catches known patterns, so novel or obfuscated attacks with no signature slip through. It's best combined with behavioural/anomaly analytics and rich logging."]],
- x: ["Relying on signatures alone against novel threats", "Running an IPS inline without tuning and blocking good traffic"],
- d: "You can run Suricata on lab traffic, read its alerts, and explain signature detection's strengths and limits.",
- min: 55
-},
-"w18-3": {
- m: "Zeek doesn't just alert, it turns raw traffic into a rich logbook you can hunt through for anything.",
- e: "Zeek (formerly Bro) is a network analysis framework that transforms traffic into detailed, structured logs, connections, DNS queries, HTTP requests, TLS certificates, files seen, rather than just firing signatures. This makes it a goldmine for threat hunting and investigation: you can ask questions of past traffic that no signature anticipated. You'll run Zeek on lab traffic and explore its logs, seeing how behavioural, log-centric monitoring complements signature-based IDS.",
- k: ["Zeek produces rich, structured logs from traffic (conn, dns, http, ssl, files)", "It enables hunting and investigation, not just signature alerts", "You can ask retrospective questions no signature anticipated", "Zeek scripts can add custom detections and analytics", "Zeek + Suricata together: behaviour logs plus signatures"],
- t: ["Run Zeek against a lab PCAP or live lab traffic", "Explore the conn, dns and http logs it produces", "Find an attack you ran in Zeek's logs (e.g. the connection or DNS it made)", "Explain how Zeek's logs enable hunting that signatures can't", "Note how Zeek and Suricata complement each other"],
- c: `# Zeek on YOUR OWN lab traffic or a lab PCAP
-zeek -r capture.pcap            # generates conn.log, dns.log, http.log, ssl.log...
-cat conn.log | zeek-cut id.orig_h id.resp_h id.resp_p service duration`,
- note: "Analyse only traffic from your own lab or authorised captures.",
- q: [["How does Zeek differ from a signature-based IDS?", "Zeek turns traffic into rich, structured logs of what happened (connections, DNS, HTTP, TLS, files) rather than only alerting on known-bad signatures, enabling retrospective hunting and investigation across all traffic."],
-     ["Why run both Zeek and Suricata?", "Suricata provides signature-based alerts on known threats, while Zeek provides behavioural, log-centric visibility for hunting and investigation; together they cover both known and unknown activity."]],
- x: ["Treating Zeek as just another alerter instead of a logging/hunting tool", "Ignoring the richness of its protocol logs"],
- d: "You can run Zeek, read its logs, and explain how log-centric monitoring complements signatures.",
- min: 50
-},
-"w18-4": {
- m: "Security Onion bundles the whole monitoring stack into one platform, so you can defend like a real SOC.",
- e: "Security Onion is a free, all-in-one Linux distribution for network security monitoring and log management: it packages Suricata, Zeek, a SIEM-like interface, and hunting tools together. It's used by real SOCs and in training, and it lets you run a credible monitoring stack in your lab. You'll deploy it, feed it lab traffic, and investigate attacks across its combined data, experiencing how a defender pivots from an alert to packets to logs in one place.",
- k: ["Security Onion bundles Suricata, Zeek, log management and hunting UI", "One platform to go from alert to flow to packet to logs", "Used in real SOCs and widely for training", "Deploy in your lab to run a realistic monitoring stack", "Pivoting across data types is the core investigative skill"],
- t: ["Deploy Security Onion in your lab (a dedicated VM)", "Point it at a monitored lab interface or import a PCAP", "Generate attacks from Kali and find them in the interface", "Pivot from an alert to the related Zeek logs and packets", "Document one investigation across the combined data"],
- note: "Deploy and monitor only your own lab network.",
- q: [["What is Security Onion?", "A free, all-in-one network security monitoring and log-management platform bundling tools like Suricata and Zeek with a hunting/SIEM interface, used by SOCs and learners to detect and investigate threats."],
-     ["Why is pivoting across data types important in an investigation?", "An alert alone rarely tells the whole story; pivoting to flow records, full packets and host logs lets you confirm, scope and understand an incident, which is why an integrated platform is valuable."]],
- x: ["Looking only at alerts and never pivoting to supporting data", "Monitoring a network you don't own"],
- d: "You can run Security Onion in your lab and investigate an attack across its combined data.",
- min: 55
-},
-"w18-5": {
- m: "Detection is half the job. The other half is building a network attackers struggle to move through at all.",
- e: "Beyond monitoring, defenders harden the network itself. Segmentation divides it into zones so a breach in one can't freely reach others (limiting lateral movement). Egress filtering controls outbound traffic, strangling C2 and exfiltration. Zero-trust principles assume no implicit trust by location, verifying every access. Firewalls, VLANs and strict rules enforce all this. For national-scale and critical infrastructure, this architecture is foundational. You'll design a segmented, filtered network for your lab and justify each control.",
- k: ["Segmentation: zones that contain a breach and limit lateral movement", "Egress filtering: control outbound traffic to stop C2/exfiltration", "Zero trust: never trust by location; verify every access explicitly", "Firewalls, VLANs and least-privilege rules enforce the design", "Architecture is a control: a well-segmented network resists spread"],
- t: ["Design a segmented network for your lab (zones + rules)", "Explain how segmentation limits lateral movement", "Add egress filtering rules and justify them", "Explain the core idea of zero trust in your own words", "Map each control to the attack it mitigates"],
- q: [["How does network segmentation improve security?", "By dividing the network into zones with controlled paths between them, it contains a breach, limits lateral movement, and reduces the blast radius, so compromising one zone doesn't grant access to all."],
-     ["What is egress filtering and why does it matter?", "Controlling and restricting outbound traffic. It matters because it can block command-and-control callbacks and data exfiltration, cutting off an attacker even after they've gained a foothold."]],
- x: ["Flat networks where one breach reaches everything", "Filtering inbound only and ignoring outbound (egress)"],
- d: "You can design a segmented, egress-filtered network and map each control to the attack it stops.",
- min: 55
-},
-"w18-6": {
- m: "Attacks look like something on the wire. Learn their network fingerprints and you'll catch them live.",
- e: "Scanning, C2 beaconing and exfiltration each leave recognisable network patterns: a scan is one source touching many ports/hosts; beaconing is regular, periodic outbound connections; exfiltration is unusual volumes or destinations of outbound data. Learning these fingerprints lets you detect attacks in network data even without a signature. You'll generate each from your lab and identify it in Zeek/Suricata/Security Onion, tying the whole network-defence week together.",
- k: ["Scanning: one source, many ports/hosts, often incomplete handshakes", "C2 beaconing: regular, periodic outbound connections to the same destination", "Exfiltration: abnormal outbound data volume, timing or destination", "DNS abuse: unusual query volume or long/odd domains (DNS tunnelling)", "These behavioural fingerprints enable detection without signatures"],
- t: ["Generate a scan from Kali and identify its pattern in the monitoring data", "Simulate periodic beaconing and spot its regularity", "Explain how exfiltration stands out in flow data", "Describe how DNS tunnelling looks and why it's abused", "Write a behavioural detection idea for each pattern"],
- note: "Generate all test traffic only on your own lab network.",
- q: [["How does command-and-control beaconing appear in network data?", "As regular, periodic outbound connections to the same destination(s), often with consistent intervals and small sizes; the regularity (even with jitter) distinguishes it from normal human-driven traffic."],
-     ["How might you detect data exfiltration on the network?", "By spotting anomalies in outbound traffic, unusually large volumes, transfers to new or rare destinations, odd timing (e.g. off-hours), or data leaving over unexpected protocols like DNS."]],
- x: ["Looking only for signatures and missing behavioural patterns", "Generating test traffic outside your own lab"],
- d: "You can recognise the network fingerprints of scanning, beaconing and exfiltration and detect them in lab data.",
- min: 50
-},
-"w18-p": {
- m: "Stand up real network defence: monitor your lab, attack it, and catch the attacks on the wire.",
- e: "Your project is to deploy a network-monitoring stack (Security Onion, or Zeek + Suricata) in your lab, generate a range of attacks from your Kali/AD work, and detect and document each from the network side, plus a short network-hardening plan (segmentation and egress filtering). This demonstrates end-to-end network defence, the capability at the core of protecting large organisations and national infrastructure.",
- k: ["A working network-monitoring stack watching your lab", "Several attacks generated and detected from network data", "Each detection documented (data, pattern, verdict)", "A short segmentation + egress-filtering hardening plan"],
- t: ["Deploy Security Onion (or Zeek + Suricata) on your lab network", "Generate multiple attacks (scan, exploit, beaconing-like, exfil-like)", "Detect and document each from the monitoring data", "Write a segmentation and egress-filtering plan for the lab", "Summarise the monitoring design and any visibility gaps"],
- note: "Monitor and attack only your own lab network.",
- q: [["Describe a network-monitoring deployment you've built.", "A stack (e.g. Security Onion with Suricata and Zeek) watching the lab network; I generate representative attacks and detect each from signatures, logs and behavioural patterns, documenting the data and verdict, and I harden the network with segmentation and egress filtering to limit what attacks can achieve."],
-     ["How do monitoring and architecture work together in network defence?", "Monitoring detects and investigates activity, while architecture (segmentation, egress filtering, zero trust) limits what an attacker can do; together they both reduce and reveal risk, which is defence in depth."]],
- x: ["Detections claimed without generating the attack to verify", "No hardening plan alongside the monitoring"],
- d: "You've built lab network monitoring, detected several attacks on the wire, and written a hardening plan.",
+ m: "Your final deliverable: a published portfolio and a concrete career plan that make you hireable now.",
+ e: "Bring everything together into one package: your published capstone report, two or more machine/CTF write-ups, documented lab builds, a clean GitHub and blog, a dated certification plan, and a 90-day job-hunt plan with a tight interview story. This is the bridge from this course to a paid, legal, offensive-security role, and the proof that you can both break systems (with permission) and communicate the fix.",
+ k: ["A complete, public portfolio led by the capstone", "A dated certification and 90-day job-hunt plan", "A tight, evidence-backed interview story", "Everything legal: labs, retired boxes, in-scope findings", "The bridge from course to career"],
+ t: ["Finalise and link your portfolio (capstone + write-ups + labs)", "Lock in your certification plan with dates", "Finalise your 90-day job-hunt plan and interview story", "Do one mock interview and refine your answers", "Apply to your first 3 target roles"],
+ note: "Everything in your portfolio reflects legal work only: your own labs, official platforms, and authorised, in-scope targets.",
+ q: [["What does your portfolio prove to an employer?", "That I can run an offensive engagement end to end on authorised targets, specialise in my chosen area, communicate findings and fixes clearly, and keep learning, backed by a capstone report, write-ups and a concrete plan."],
+     ["How will you keep growing after you're hired?", "By maintaining my weekly legal-practice habit, pursuing my next certification, contributing write-ups, and deepening my specialisation as techniques and defences evolve."]],
+ x: ["A plan with no published proof behind it", "Leaving the course without applying anywhere"],
+ d: "Your portfolio is published and your dated career plan is in motion, with your first applications sent.",
  min: 150
 }
 };

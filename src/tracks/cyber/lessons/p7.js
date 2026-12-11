@@ -1,180 +1,102 @@
-/* Cyber Phase 7: Blue Team - SOC & Detection Engineering (Weeks 13-14)
-   Most security (and national-security) work is defensive. Detect the attacks you learned to run. */
+/* Cyber Phase 7: Wireless Hacking (Week 13)
+   Hands-on Wi-Fi attacks and defences, on your OWN network only.
+   Capturing, deauthenticating or cracking any Wi-Fi you don't own is a crime. */
 export default {
 
-/* ---------- Week 13: The SOC, logs and SIEM in depth ---------- */
+/* ---------- Week 13: Wireless hacking (your own network only) ---------- */
 "w13-1": {
- m: "Most cyber jobs, and most national-security cyber work, are defensive. The SOC is where that work happens.",
- e: "A Security Operations Centre (SOC) is the team that watches an organisation around the clock, detecting and responding to threats. Analysts triage alerts, investigate suspicious activity, and escalate real incidents. Having learned how attacks work, you're ideally placed to detect them, which is exactly why offensive knowledge makes a strong defender. SOC roles (and their government equivalents in national CERTs and defence) are the most common entry point into a serious security career.",
- k: ["A SOC monitors, triages, investigates and responds, often 24/7", "Tiers: Tier 1 triage, Tier 2 investigation, Tier 3 hunting/engineering/IR", "The analyst's day: alert queues, triage decisions, escalation, documentation", "Government CERTs and defence SOCs do this work for national infrastructure", "Knowing offence directly improves detection and investigation"],
- t: ["Describe what each SOC tier does and how an alert flows between them", "List the qualities of a good SOC analyst (curiosity, rigour, communication)", "Explain why your offensive knowledge is a defensive advantage", "Look up a SOC analyst and a national-CERT role and compare the skills", "Start the TryHackMe SOC Level 1 intro"],
- q: [["What are the tiers of a typical SOC?", "Tier 1 triages and validates alerts, Tier 2 investigates confirmed incidents in depth, and Tier 3 handles threat hunting, detection engineering and complex incident response. Alerts escalate up the tiers as needed."],
-     ["Why does offensive knowledge help a SOC analyst?", "Detecting an attack requires understanding how it works and what it leaves behind, so knowing how to run attacks tells you precisely what to look for in logs and on hosts."]],
- x: ["Thinking defence is less skilled than offence (it's where most impact and hiring are)", "Treating alerts as noise to clear rather than signals to understand"],
- d: "You can describe how a SOC operates and why your attacker knowledge makes you a stronger defender.",
- min: 45
-},
-"w13-2": {
- m: "You can only detect what you can see. Logs are the SOC's eyes, so you learn where they live and what they say.",
- e: "Detection starts with telemetry: the logs and events systems produce. The sources that matter most are authentication (logons and failures), endpoint/process activity, web and proxy logs, firewall and network logs, DNS, and increasingly cloud logs. Each attack you practised leaves a footprint in one or more of these. A SOC's effectiveness depends on collecting the right logs with the right detail; you'll learn which source reveals which behaviour so you can build real detections next.",
- k: ["Key sources: auth, endpoint/process, web/proxy, firewall/network, DNS, cloud", "Windows (Event Log) and Linux (/var/log, auditd) emit different but mappable events", "Endpoint detail (process creation + command line) is the richest single source", "No telemetry = no detection: visibility gaps are the SOC's biggest risk", "Log retention matters: you can't investigate what was never kept"],
- t: ["Map each attack you've learned to the log source that would reveal it", "On your lab VMs, locate the auth, process and network logs", "Explain why endpoint process/command-line logging is so valuable", "Identify one visibility gap in your lab and how you'd close it", "List the minimum log sources a small org should collect"],
- q: [["Which log sources are most important for detection?", "Authentication, endpoint/process (with command lines), web/proxy, firewall/network, DNS and cloud logs. Rich endpoint telemetry is often the single most valuable source because it captures what actually executed."],
-     ["What is a visibility gap and why does it matter?", "A part of the environment that isn't logged or monitored. It matters because attacks there are invisible to the SOC, so identifying and closing gaps is a core defensive task."]],
- x: ["Assuming attacks are invisible when they're simply not being logged", "Collecting logs but with too little detail (e.g. no command lines)"],
- d: "You can map attacks to their log sources and identify a visibility gap in your lab.",
+ m: "Wi-Fi is a door into the network that travels through walls. Understanding it (and testing only your own) matters.",
+ e: "Wireless networks extend the LAN into the air, so attacks don't need physical access to a cable. Modern Wi-Fi security (WPA2/WPA3) protects traffic with strong encryption, but weak passphrases, legacy protocols (WEP/WPA), and misconfigured guest or enterprise setups create real risk. Today you learn how Wi-Fi security works and where it breaks, on your own network, and anchor every weakness to its defence: WPA3/WPA2 with a strong passphrase, network segmentation, and disabling legacy protocols.",
+ k: ["Wi-Fi security evolved: WEP (broken) -> WPA/WPA2 -> WPA3 (current best)", "WPA2/WPA3 encrypt traffic; weak passphrases and old protocols undermine them", "Enterprise Wi-Fi (802.1X) authenticates per-user, stronger than a shared key", "Risks: weak passphrases, WEP/WPA, rogue access points, open guest networks", "Defences: WPA3/WPA2 + strong passphrase, segmentation, disable legacy protocols"],
+ t: ["Explain the evolution from WEP to WPA3 and why WEP is broken", "Describe how a weak passphrase undermines strong encryption", "Explain the difference between personal (PSK) and enterprise (802.1X) Wi-Fi", "List Wi-Fi defences for a home and an office", "Write down why you only ever test your own wireless network"],
+ note: "Test wireless security only on networks you own. Capturing, deauthenticating or cracking Wi-Fi you don't own is unlawful interception and unauthorised access.",
+ q: [["Why is WEP considered broken?", "Its design has fundamental cryptographic weaknesses (weak IVs and key handling) that let the key be recovered quickly from captured traffic, so it provides no real protection and must never be used."],
+     ["What's the difference between WPA2/WPA3 Personal and Enterprise?", "Personal uses a single shared passphrase (PSK) for everyone; Enterprise (802.1X) authenticates each user individually against a server, giving per-user credentials, revocation and stronger access control."]],
+ x: ["Testing Wi-Fi networks you don't own", "Relying on a weak passphrase with strong encryption"],
+ d: "You can explain Wi-Fi security, its common weaknesses and the defences, on your own network only.",
  min: 50
 },
+"w13-2": {
+ m: "Before any attack comes recon: on your own airspace, you learn what a wireless adapter can actually see.",
+ e: "Wireless recon means putting a compatible adapter into monitor mode and observing the beacons and management frames that access points broadcast: SSIDs, BSSIDs, channels, encryption types and connected clients. On your own network this shows you exactly what an attacker learns passively, before touching anything. The defensive lesson is that a lot is visible by design, so security must come from strong encryption and authentication, not from hiding the network (a hidden SSID is trivially discovered).",
+ k: ["Monitor mode lets an adapter observe 802.11 frames, not just join a network", "Beacons broadcast SSID, BSSID, channel and encryption (airodump-ng shows this)", "Connected clients are visible even on encrypted networks", "A 'hidden' SSID is easily revealed, it is not a security control", "Defence: assume the network is visible; rely on WPA3/strong auth, not obscurity"],
+ t: ["On your OWN setup, put a supported adapter into monitor mode", "Scan your own airspace and read the APs and their encryption types", "Identify your own AP's BSSID, channel and connected clients", "Explain why hiding the SSID does not make a network secure", "Note what a passive observer learns without ever authenticating"],
+ c: `# ONLY on your own equipment and airspace
+# (conceptual recon workflow with the aircrack-ng suite)
+airmon-ng start wlan0            # enable monitor mode on your adapter
+airodump-ng wlan0mon            # observe APs/clients in your own airspace
+# lesson: SSID/BSSID/clients are visible by design -> security must come from encryption`,
+ note: "Only enable monitor mode and observe airspace you own. Passively capturing other networks' frames is still unlawful interception in most jurisdictions.",
+ q: [["What is monitor mode and why does it matter?", "A wireless adapter mode that captures all 802.11 frames in range rather than only traffic for a joined network; it is how an attacker (or tester) passively enumerates access points, clients and encryption before any active step."],
+     ["Does hiding your SSID secure your network?", "No. The SSID is still revealed by probe and association frames and is trivially discovered, so a hidden SSID is obscurity, not security; strong WPA3/WPA2 encryption and a strong passphrase are what protect it."]],
+ x: ["Capturing airspace you don't own", "Believing a hidden SSID is a real defence"],
+ d: "You can perform passive wireless recon on your own airspace and explain what it reveals.",
+ min: 55
+},
 "w13-3": {
- m: "Scattered logs are useless. A SIEM brings them together so one analyst can watch everything.",
- e: "A SIEM (Security Information and Event Management) system collects logs from across the environment, parses and normalises them, and lets analysts search and correlate events, raising alerts when activity matches a rule. It's the SOC's primary workbench. You'll stand one up in your lab (Splunk free, Elastic or Wazuh are all approachable), point your VMs' logs at it, and get comfortable searching, because fluent searching is the core daily skill of a SOC analyst.",
- k: ["A SIEM collects, parses, normalises, correlates and alerts on logs", "Normalisation lets you query many sources with one language", "Correlation ties related events across sources into one picture", "Common choices: Splunk (free tier), Elastic Security, Wazuh (open source)", "Searching logs quickly and precisely is the SOC analyst's core skill"],
- t: ["Install a SIEM in your lab (Splunk free, Elastic or Wazuh)", "Forward logs from your Windows and Linux VMs into it", "Run searches: failed logons, new processes, network connections", "Correlate a multi-step action across two log sources", "Save a useful search you'd reuse during triage"],
- note: "Collect and analyse logs only from systems you own or are authorised to monitor.",
- q: [["What does a SIEM do?", "It centralises logs from many sources, parses and normalises them into a common format, lets analysts search and correlate events, and generates alerts when activity matches detection rules."],
-     ["Why is log normalisation important?", "It maps fields from different sources into a consistent schema, so one query or rule can work across many log types instead of needing a different parser and syntax for each."]],
- x: ["Ingesting logs but never tuning parsing, so fields are unusable", "Analysing logs from systems you aren't authorised to monitor"],
- d: "You have a working lab SIEM ingesting logs from your VMs and can search and correlate them.",
+ m: "Attacking Wi-Fi hands-on teaches you how weak keys fall, do it only on the network in your own home.",
+ e: "On your own Wi-Fi you can see why strong passphrases matter: capturing the WPA handshake and attempting to crack it offline (with Aircrack-ng or hashcat and a wordlist) shows that a weak passphrase falls quickly while a long, random one resists. The lesson is defensive: the length and unpredictability of the passphrase decide everything, and WPA3 strengthens this further. You run this only against your own access point, understanding both the technique and exactly why a strong passphrase defeats it.",
+ k: ["The WPA handshake can be captured and cracked offline with a wordlist", "A weak/common passphrase falls fast; a long random one is infeasible to crack", "WPA3 adds protection against offline cracking of the handshake", "Aircrack-ng/hashcat are the standard tools (use only on your own network)", "Defence: long, random passphrases; WPA3; per-user enterprise auth where possible"],
+ t: ["On your OWN Wi-Fi, capture the WPA handshake with the appropriate tools", "Attempt to crack it with a wordlist and observe the result", "Explain why a long, random passphrase defeats this attack", "Note how WPA3 improves resistance to offline cracking", "Write the passphrase/config guidance you'd give a home or small office"],
+ c: `# ONLY against your OWN access point, with your own consent
+# (conceptual workflow with the aircrack-ng suite)
+# 1. capture the WPA handshake on your network
+# 2. attempt an offline crack with a wordlist:
+aircrack-ng -w wordlist.txt -b <YOUR_AP_BSSID> capture.cap
+# lesson: a long random passphrase makes this computationally infeasible`,
+ note: "Only ever capture or crack the Wi-Fi handshake of a network you own. Doing this to any other network is a crime.",
+ q: [["How does offline WPA cracking work, and what defeats it?", "An attacker captures the WPA handshake and tries passphrase guesses offline against it; a long, random passphrase makes the search space infeasible, and WPA3 further hardens the handshake against offline guessing."],
+     ["Why is Wi-Fi testing strictly limited to your own network?", "Capturing or attacking the Wi-Fi of networks you don't own is unauthorised interception and access, a criminal offence regardless of intent."]],
+ x: ["Testing any Wi-Fi other than your own", "Concluding weak passphrases are fine because 'it took a while'"],
+ d: "You can explain and (on your own network) demonstrate WPA cracking, and why a strong passphrase defeats it.",
  min: 55
 },
 "w13-4": {
- m: "Triage is the SOC's heartbeat: deciding, fast and correctly, what's an attack and what's noise.",
- e: "Most of a SOC analyst's day is triage: an alert fires, and you decide whether it's benign, suspicious or malicious, and what to do next. Good triage follows a repeatable process: understand what the alert means, gather context (who, what, when, from where), compare against normal, and make a call with evidence. You'll practise end-to-end triage on a SOC platform, learning to separate the many false positives from the few real threats, and to write a clear triage note that the next analyst can act on.",
- k: ["Triage: validate the alert, gather context, compare to baseline, decide and document", "False positives are the norm; the skill is finding the real threat efficiently", "Context questions: who, what, when, where-from, and is this expected?", "Escalate with evidence, not hunches; write notes the next analyst can use", "Alert fatigue is dangerous: too many alerts means real ones get missed"],
- t: ["Work several alerts on LetsDefend or a TryHackMe SOC room end to end", "For each, gather context and decide benign/suspicious/malicious with reasons", "Write a triage note (what, evidence, verdict, next step) for one alert", "Identify what made the false positives false", "Describe how you'd reduce alert fatigue for a noisy rule"],
- note: "Practise triage on training platforms or your own lab data only.",
- q: [["Walk me through triaging a security alert.", "Understand what the alert detects, gather context (user, host, time, source, process), compare to normal behaviour, determine whether it's benign, suspicious or malicious with supporting evidence, then document the verdict and escalate or close accordingly."],
-     ["Why is alert fatigue a security risk?", "When analysts are flooded with low-value or false-positive alerts, genuine threats get overlooked or dismissed. Tuning detections to reduce noise is essential so real incidents aren't missed."]],
- x: ["Closing alerts without gathering context", "Escalating on a hunch with no evidence"],
- d: "You can triage alerts end to end and write a clear, evidence-based triage note.",
- min: 55
+ m: "The scariest Wi-Fi attack isn't cracking the key, it's a fake access point your devices trust.",
+ e: "An evil twin is a rogue access point that copies a legitimate network's name so nearby clients connect to it, letting the attacker see or tamper with traffic and run captive-portal phishing for the Wi-Fi password. You study how this works conceptually, and why it's effective: devices auto-reconnect to remembered names. The defence is the focus, verify networks, prefer WPA3/enterprise (which authenticates the AP too), use a VPN on untrusted Wi-Fi, and disable auto-join for open networks. You do not run this against real people or networks.",
+ k: ["Evil twin: a rogue AP impersonating a trusted SSID so clients connect", "Clients auto-reconnect to remembered network names, which the attack abuses", "Captive-portal phishing can harvest the real Wi-Fi password", "WPA3/enterprise (802.1X) authenticate the AP, defeating simple evil twins", "Defences: verify networks, VPN on untrusted Wi-Fi, disable open-network auto-join"],
+ t: ["Explain how an evil-twin attack tricks a client into connecting", "Describe why auto-reconnect to remembered SSIDs is the enabling weakness", "Explain how enterprise (802.1X) / WPA3 authentication defeats it", "List the defences a traveller and an office should apply", "Note why this is studied conceptually, never run against others"],
+ note: "Never stand up a rogue or evil-twin access point that real devices might join. Study this to defend; any live test must be fully isolated and on equipment you own.",
+ q: [["What is an evil-twin attack and why does it work?", "A rogue access point broadcasting a trusted network's name; it works because clients automatically reconnect to remembered SSIDs and users can't easily tell a fake AP from the real one, letting the attacker intercept traffic or phish credentials."],
+     ["How do you defend against rogue access points?", "Prefer WPA3/enterprise auth (which authenticates the AP), use a VPN on untrusted networks, disable auto-join for open networks, verify the exact network before connecting, and, for organisations, use wireless intrusion detection to spot rogue APs."]],
+ x: ["Deploying a rogue AP where real devices could connect", "Assuming any open Wi-Fi with the 'right' name is genuine"],
+ d: "You can explain evil-twin/rogue-AP attacks and the defences, without running them against anyone.",
+ min: 50
 },
 "w13-5": {
- m: "Endpoints are where attacks actually execute. Endpoint detection is the richest view a defender has.",
- e: "Endpoint telemetry, process creation, command lines, parent-child process trees, network connections, file and registry changes, captures attacks at the moment they run. Tools like Sysmon (free, on Windows) and EDR platforms generate exactly this data, and it's where modern detection shines: a Word document spawning PowerShell that connects out is obvious in endpoint data and invisible almost everywhere else. You'll enrich your lab with Sysmon and see your own earlier attacks light up.",
- k: ["Endpoint telemetry: process creation, command lines, process trees, network, file/registry", "Sysmon (free) massively improves Windows endpoint visibility", "EDR extends this with detection, response and correlation", "Suspicious patterns: unusual parent-child chains, living-off-the-land binaries, encoded commands", "This data is the backbone of detection engineering and threat hunting"],
- t: ["Install and configure Sysmon on your Windows VM (use a good config)", "Run an earlier attack and observe the Sysmon events it generates", "Identify the process tree and command line that reveal the attack", "Explain why endpoint data beats network data for seeing execution", "Forward Sysmon logs into your SIEM"],
- c: `# enrich YOUR OWN Windows VM with Sysmon, then review in the SIEM
-# install Sysmon with a community config, then query process creation:
-Get-WinEvent -LogName 'Microsoft-Windows-Sysmon/Operational' -MaxEvents 20 |
-  Where-Object Id -eq 1 | Select-Object TimeCreated, Message   # Id 1 = process create`,
- note: "Deploy endpoint logging only on systems you own or are authorised to administer.",
- q: [["Why is endpoint telemetry so valuable for detection?", "It captures what actually executes, process creation, command lines, process ancestry, network and file activity, so it reveals attacks (like a document spawning a shell) that network or perimeter logs can't see."],
-     ["What does Sysmon add to Windows logging?", "Detailed, configurable endpoint events, process creation with command lines and hashes, network connections, image loads and more, far richer than default logging, which greatly improves detection and hunting."]],
- x: ["Relying on default Windows logs that lack command lines", "Collecting endpoint data but not tuning the config to what matters"],
- d: "Your Windows VM produces rich endpoint telemetry (Sysmon) in your SIEM, and you can spot an attack in it.",
- min: 55
+ m: "WPS and PMKID are shortcuts that quietly weaken otherwise-strong Wi-Fi. Know them to close them.",
+ e: "Even with a strong passphrase, features can undo it: WPS (the push-button/PIN pairing) has a PIN design flaw that can expose the network, and the PMKID weakness lets some routers leak a crackable hash without a connected client. On your own router you check whether these are enabled and understand the risk. The defensive payoff is concrete: disable WPS, keep firmware updated, and move to WPA3 where SAE removes the offline-cracking shortcut entirely.",
+ k: ["WPS PIN has a design flaw that can be brute-forced on vulnerable routers", "PMKID: some APs leak a crackable hash without any connected client", "These bypass the benefit of a strong passphrase if left enabled", "WPA3 (SAE) removes the offline-handshake-cracking shortcut", "Defences: disable WPS, update firmware, prefer WPA3, strong passphrase"],
+ t: ["Check your OWN router's admin page for WPS and disable it", "Explain the WPS PIN weakness in one or two sentences", "Explain what the PMKID weakness lets an attacker do", "Note how WPA3's SAE handshake defeats offline cracking", "Write a short hardening checklist for a home router"],
+ note: "Check and change these settings only on routers you own or administer with permission.",
+ q: [["Why should WPS usually be disabled?", "Its PIN-based pairing has a design weakness that can be brute-forced on many routers, letting an attacker recover access even when the Wi-Fi passphrase is strong, so the feature undermines the network's security."],
+     ["How does WPA3 improve on WPA2's handshake?", "WPA3 uses SAE (Simultaneous Authentication of Equals), which is resistant to offline dictionary attacks, so even a captured handshake can't be cracked offline the way a WPA2 handshake can, plus it adds forward secrecy."]],
+ x: ["Leaving WPS enabled 'for convenience'", "Assuming a strong passphrase alone covers every wireless weakness"],
+ d: "You can identify WPS/PMKID risks on your own router and apply the hardening that closes them.",
+ min: 50
 },
 "w13-6": {
- m: "A SOC runs on process, not heroics. Playbooks turn knowledge into consistent, fast response.",
- e: "Mature SOCs document how to handle common alerts as playbooks: step-by-step procedures for triage and response, so every analyst handles a phishing report or a brute-force alert the same correct way. Alongside playbooks, SOCs track metrics (like time-to-detect and time-to-respond) to improve. Writing a playbook for an attack you understand deeply cements both the detection and the response, and it's a genuine artefact you'd produce on the job.",
- k: ["A playbook: the standard steps to triage and respond to a specific alert type", "Consistency and speed: every analyst handles the same alert correctly", "Metrics: MTTD (time to detect) and MTTR (time to respond) drive improvement", "Playbooks link to the IR lifecycle and to detections (ATT&CK techniques)", "Living documents: updated after each incident's lessons learned"],
- t: ["Pick one alert type (e.g. brute force or suspicious PowerShell) and write its playbook", "Include triage steps, decision points, containment and escalation", "Note the evidence to collect and where", "Define the metrics you'd track for this alert type", "Map the playbook to the ATT&CK technique it addresses"],
- q: [["What is a SOC playbook?", "A documented, repeatable procedure for triaging and responding to a specific type of alert or incident, ensuring analysts act consistently, correctly and quickly."],
-     ["What do MTTD and MTTR measure?", "Mean Time To Detect (how long until an incident is noticed) and Mean Time To Respond (how long until it's contained/resolved). Lowering both is a core goal of SOC improvement."]],
- x: ["Relying on individual memory instead of documented playbooks", "Never updating playbooks after incidents"],
- d: "You've written a triage-and-response playbook for one alert type, mapped to an ATT&CK technique.",
+ m: "Deauthentication and client-side tricks show that attacking the network sometimes means attacking the devices on it.",
+ e: "Management frames in older Wi-Fi are unauthenticated, so deauth frames can knock clients off a network, which attackers use to force a reconnect (to capture a handshake or push clients to an evil twin). You study this conceptually on your own setup and focus on defences: 802.11w (protected management frames), WPA3, and network segmentation so that even a compromised wireless client can't reach sensitive systems. This closes the wireless week by tying the air layer back to the rest of your network defences.",
+ k: ["Legacy Wi-Fi management frames are unauthenticated (deauth is possible)", "Deauth forces reconnects, enabling handshake capture or evil-twin redirection", "802.11w (Protected Management Frames) and WPA3 mitigate deauth", "Segment Wi-Fi from sensitive internal systems (guest VLANs)", "A compromised wireless client should not mean a compromised network"],
+ t: ["Explain why a deauth attack is possible on legacy Wi-Fi", "Describe how it chains into handshake capture or an evil twin", "Explain how 802.11w / WPA3 mitigate it", "Describe guest-network/VLAN segmentation as a containment defence", "Summarise your full home/office Wi-Fi hardening checklist"],
+ note: "Only send deauth or management frames on a network you own, in an isolated test. Disrupting others' networks is unlawful.",
+ q: [["Why are deauthentication attacks possible?", "In legacy Wi-Fi, management frames (including deauth) are unauthenticated, so anyone can forge them to disconnect clients; 802.11w (Protected Management Frames) and WPA3 authenticate these frames and largely stop the attack."],
+     ["How does segmentation limit wireless risk?", "By isolating Wi-Fi (especially guest networks) on separate VLANs with restricted access, a compromised or malicious wireless client can't reach sensitive internal systems, containing the blast radius of any wireless compromise."]],
+ x: ["Running deauth against networks or clients you don't own", "Putting Wi-Fi on the same flat network as critical systems"],
+ d: "You can explain deauth and client attacks and the segmentation/802.11w defences that contain them.",
  min: 50
 },
 "w13-p": {
- m: "Build a real detection pipeline: attack your lab, catch it in the SIEM, and prove it end to end.",
- e: "Your project is to stand up a working detection pipeline in your lab: logs from your Windows/Linux VMs (with Sysmon) flowing into a SIEM, then run several attacks from your Kali/AD work and detect each one, documenting the data source, the search, and a triage note. This is the core SOC capability, and doing it yourself, offence then defence, is the most convincing proof you can build and operate detection.",
- k: ["A SIEM ingesting rich logs (including Sysmon) from your lab VMs", "Several attacks run, then detected, with the search that found each", "A triage note per detection", "Everything on your own lab"],
- t: ["Confirm logs (auth, Sysmon, network) from all lab VMs reach the SIEM", "Run 3+ attacks (e.g. brute force, suspicious PowerShell, a Kerberoast)", "Find each in the SIEM and record the search and the revealing fields", "Write a triage note for each detection", "Summarise your pipeline and any visibility gaps you found"],
- note: "Run attacks and monitoring only within your own lab.",
- q: [["Describe a detection pipeline you've built.", "Lab endpoints and servers forward logs (including rich endpoint telemetry like Sysmon) to a SIEM; I run representative attacks, locate each in the SIEM with targeted searches, confirm the revealing fields, and document a triage note and any visibility gaps."],
-     ["How do you validate that a detection works?", "Run the attack it's meant to catch and confirm the SIEM surfaces it with the expected fields; also test benign activity to ensure it doesn't fire falsely, tuning until it reliably distinguishes the two."]],
- x: ["Claiming detection without actually running the attack to validate it", "Ignoring visibility gaps the exercise reveals"],
- d: "You've built a lab detection pipeline and detected several of your own attacks, each with a search and triage note.",
- min: 120
-},
-
-/* ---------- Week 14: Detection engineering and threat hunting ---------- */
-"w14-1": {
- m: "Reading alerts is Tier 1. Writing the detections, and hunting what has no alert, is where defenders get powerful.",
- e: "Detection engineering is the craft of building and maintaining the rules that turn telemetry into alerts. Threat hunting is the proactive sibling: assuming something slipped past the rules and searching for it. Together they move a SOC from reactive to proactive. This week you'll write detections for the very attacks you ran, tune them to avoid noise, and hunt for activity that no rule would catch, mapping everything to MITRE ATT&CK so you can measure and communicate your coverage.",
- k: ["Detection engineering: designing, writing, testing and tuning detection rules", "Threat hunting: hypothesis-driven searching for threats that evaded detection", "Detections map to ATT&CK techniques so coverage can be measured", "Detection-as-code: rules in version control, tested like software", "The goal: catch behaviour (hard to change) not just indicators (easy to change)"],
- t: ["Define detection engineering vs threat hunting in your own words", "Pick 3 techniques you performed and describe what behaviour each leaves", "Explain why detecting behaviour (TTPs) beats detecting indicators (hashes/IPs)", "Describe how you'd manage detections as code", "Map your planned detections to ATT&CK technique IDs"],
- q: [["What's the difference between detection engineering and threat hunting?", "Detection engineering builds and maintains automated rules that alert on known malicious behaviour; threat hunting proactively searches the data for threats that no rule caught, often generating new detections from what it finds."],
-     ["Why detect behaviour (TTPs) rather than indicators?", "Indicators like hashes and IPs are trivial for attackers to change; behaviours and techniques are harder to alter, so detections built on TTPs are more durable (the Pyramid of Pain concept)."]],
- x: ["Only writing indicator-based rules that attackers easily evade", "Hunting with no hypothesis, just aimless searching"],
- d: "You can explain detection engineering and hunting and map your attacks to ATT&CK behaviours.",
- min: 50
-},
-"w14-2": {
- m: "A good detection is portable and precise. Sigma lets you write it once and run it anywhere.",
- e: "Sigma is a generic, YAML-based format for SIEM detection rules, think of it as the Snort/YARA equivalent for logs. You describe the suspicious log pattern once in Sigma, and it converts to Splunk, Elastic, and other query languages. Writing detections in Sigma makes them portable, shareable and reviewable. You'll write Sigma rules for attacks you performed, test them against your lab data, and learn the discipline of precise, well-documented detections.",
- k: ["Sigma is a vendor-neutral YAML format for log-based detections", "A rule describes the log source and the pattern (selection + condition)", "It converts to many SIEM query languages, so detections are portable", "Good rules include a title, description, ATT&CK tags, and false-positive notes", "Community Sigma repos are a library to learn from and contribute to"],
- t: ["Read a few existing Sigma rules to learn the structure", "Write a Sigma rule for an attack you ran (e.g. suspicious PowerShell or failed-logon burst)", "Include metadata: description, ATT&CK tag, level, false positives", "Convert/translate it to your SIEM's query and test it against your data", "Refine it until it catches the attack without obvious false positives"],
- c: `title: Many failed logons then a success from one source
-description: Possible successful brute force
-logsource: { product: windows, service: security }
-detection:
-  failed: { EventID: 4625 }
-  success: { EventID: 4624 }
-  condition: failed | count() by IpAddress > 10 and success
-level: high
-tags: [attack.credential_access, attack.t1110]`,
- q: [["What is Sigma and why use it?", "A generic, YAML-based rule format for SIEM detections. You write the rule once and convert it to different SIEM query languages, making detections portable, shareable, reviewable and version-controllable."],
-     ["What metadata should a good detection rule include?", "A clear title and description, the log source, the detection logic, a severity level, mapped ATT&CK technique(s), and known false positives so analysts can triage alerts from it effectively."]],
- x: ["Writing rules with no false-positive notes or ATT&CK mapping", "Rules so broad they alert on normal activity"],
- d: "You've written and tested a Sigma detection for one of your attacks, with proper metadata.",
- min: 55
-},
-"w14-3": {
- m: "The hardest part of detection isn't catching attacks, it's not drowning in false alarms.",
- e: "A detection that fires on normal activity is worse than none: it trains analysts to ignore alerts. Tuning is the craft of making a rule fire on the attack and stay quiet otherwise, by adding context, excluding known-good behaviour, and setting sensible thresholds. You'll take a noisy rule and tune it, measuring true vs false positives, and learn to balance sensitivity (catching the attack) against precision (few false alarms). This is what separates a usable detection from a nuisance.",
- k: ["False positives cause alert fatigue, which causes missed real threats", "Tune by adding context, excluding known-good, and setting thresholds", "Trade-off: sensitivity (catch more) vs precision (fewer false alarms)", "Baseline normal behaviour so 'abnormal' is meaningful", "Document expected false positives so analysts can triage fast"],
- t: ["Take a rule that's too noisy in your lab and identify why it false-positives", "Tune it: add exclusions, context or a threshold", "Measure the before/after true vs false positives", "Explain the sensitivity vs precision trade-off you chose", "Document the remaining expected false positives"],
- q: [["How do you reduce false positives in a detection?", "Baseline normal activity, add context and exclusions for known-good behaviour, set sensible thresholds, and iterate while measuring true vs false positives, balancing catching the attack against not flooding analysts."],
-     ["Why is a noisy detection sometimes worse than no detection?", "Because it causes alert fatigue: analysts start ignoring or auto-closing its alerts, so when a real one fires it's missed, and trust in the whole alerting system erodes."]],
- x: ["Chasing 100% detection at the cost of unusable noise", "Tuning by gut feel instead of measuring the effect"],
- d: "You've tuned a noisy detection and can justify the sensitivity/precision trade-off with before/after numbers.",
- min: 50
-},
-"w14-4": {
- m: "Assume they got in. Threat hunting is the discipline of looking before an alert ever fires.",
- e: "Threat hunting starts from a hypothesis, 'if an attacker were using technique X, I'd expect to see Y', and searches the data for it, rather than waiting for an alert. It's how defenders catch stealthy intrusions and discover gaps in their detections. You'll run a structured hunt in your lab: form a hypothesis based on an ATT&CK technique, search your telemetry, confirm or refute it, and turn anything you learn into a new detection. Hunting is where SOC analysts grow into senior defenders.",
- k: ["Hunting is hypothesis-driven, not alert-driven", "Base hypotheses on ATT&CK techniques relevant to your environment", "Search telemetry for the expected evidence; confirm or refute", "Findings become new detections (hunting feeds detection engineering)", "Even 'nothing found' is valuable: it reveals coverage and visibility"],
- t: ["Write a hunt hypothesis based on an ATT&CK technique", "Search your lab telemetry for the expected evidence", "Document the hunt: hypothesis, data, queries, result", "Turn any finding (or gap) into a new detection or visibility improvement", "Reflect on what the hunt told you about your coverage"],
- q: [["What is threat hunting and how does it start?", "Proactively searching data for threats that evaded detection, starting from a hypothesis, typically based on an ATT&CK technique, about what an attacker would be doing and what evidence it would leave, then searching for that evidence."],
-     ["How does hunting improve a SOC over time?", "Hunts confirm or refute threats, reveal visibility and detection gaps, and turn findings into new automated detections, steadily moving the SOC from reactive to proactive."]],
- x: ["Hunting without a clear hypothesis", "Not converting hunt findings into lasting detections"],
- d: "You've run a documented, hypothesis-driven hunt in your lab and produced a new detection or visibility fix.",
- min: 55
-},
-"w14-5": {
- m: "A SOC without a map wanders. ATT&CK is the map that shows what you can, and can't, detect.",
- e: "MITRE ATT&CK lets a SOC measure itself: for each adversary technique, do we have a detection, a data source, both, or nothing? Building an ATT&CK coverage map turns a vague sense of security into a concrete picture of strengths and gaps, which drives where to invest next. It's also the shared language that lets your team, leadership and partners (including national CERTs) communicate precisely about threats. You'll map your lab's detections to ATT&CK and identify your top gaps.",
- k: ["ATT&CK coverage: per technique, do we detect it, have the data, or neither?", "The ATT&CK Navigator visualises coverage as a heatmap", "Gaps drive prioritisation: where to add telemetry or detections next", "ATT&CK is a shared language across teams, vendors and national CERTs", "Coverage is about meaningful detection, not just 'a rule exists'"],
- t: ["List the ATT&CK techniques your current detections cover", "Mark each as detected, data-only, or a gap", "Visualise it (even a simple table or the ATT&CK Navigator)", "Identify your top 3 gaps and what would close them", "Write how you'd present this coverage to a manager"],
- q: [["What is an ATT&CK coverage map?", "A mapping of your detections and data sources against MITRE ATT&CK techniques, showing which techniques you can detect, which you only have data for, and which are gaps, used to prioritise improvements."],
-     ["Why is ATT&CK useful as a common language?", "It gives teams, vendors, leadership and national CERTs a precise, shared vocabulary for adversary behaviour, so detections, intelligence and gaps can be communicated and compared consistently."]],
- x: ["Counting 'a rule exists' as coverage without checking it actually detects", "Mapping everything and then not acting on the gaps"],
- d: "You have an ATT&CK coverage map of your lab detections with prioritised gaps.",
- min: 50
-},
-"w14-6": {
- m: "Detections are software. Treat them like code and your defence gets reliable and reviewable.",
- e: "Mature detection teams manage rules the way engineers manage software: in version control, with descriptions and tests, reviewed before deployment, and validated automatically. This 'detection-as-code' approach makes defence reproducible, auditable and continuously improving, exactly what large organisations and national infrastructure require. You'll organise your lab detections into a small repository with documentation and a test for each, building the professional habit that scales from a home lab to a national SOC.",
- k: ["Detection-as-code: rules in version control, documented, reviewed, tested", "Each rule: purpose, data source, ATT&CK mapping, test, and known false positives", "Testing: prove the rule fires on the attack and not on benign activity", "Review and change history make detection auditable and improvable", "This scales from a lab to enterprise and national-scale SOCs"],
- t: ["Put your Sigma/SIEM detections into a small git repo", "Document each rule (purpose, source, ATT&CK, false positives)", "Write a simple test (the input that should and shouldn't fire it)", "Explain how review would catch a bad rule before deployment", "Reflect on how this scales to a large organisation"],
- q: [["What is detection-as-code?", "Managing detection rules like software: stored in version control, documented, peer-reviewed, and automatically tested so changes are auditable, reproducible and reliable at scale."],
-     ["How do you test a detection rule?", "Provide data representing the attack and confirm the rule fires, and provide benign data and confirm it doesn't, so you validate both sensitivity (catches the attack) and precision (no false alarms) before deployment."]],
- x: ["Editing live rules with no history or review", "Deploying rules without testing both the attack and benign cases"],
- d: "Your detections live in a documented, tested repository, managed as code.",
- min: 45
-},
-"w14-p": {
- m: "Become a detection engineer: take real attacks, write tested detections, and prove your coverage.",
- e: "Your project: pick several attacks you ran in earlier phases, write a detection for each (ideally in Sigma, tested against your lab data), tune them to avoid false positives, map them to MITRE ATT&CK with a coverage note, and organise them as detection-as-code. This is exactly the deliverable of a detection engineer, and a strong, specialised portfolio piece pointing straight at defensive and national-security SOC roles.",
- k: ["Several tested detections for attacks you performed", "Each tuned, documented, and mapped to ATT&CK", "An ATT&CK coverage note with remaining gaps", "Organised as detection-as-code in a repo"],
- t: ["Choose 3–5 attacks you ran and write a detection for each", "Test each against your lab (fires on attack, quiet on benign)", "Tune to reduce false positives and document them", "Map all detections to ATT&CK and note the coverage and gaps", "Publish them as a documented detection-as-code repo"],
- note: "Generate attacks and detections only within your own lab.",
- q: [["Walk me through building a detection from an attack.", "Run the attack and study the telemetry it produces, identify the distinguishing behaviour, write a rule (e.g. in Sigma) with metadata and ATT&CK mapping, test that it fires on the attack and not on benign activity, tune it, and manage it as code with tests and review."],
-     ["How do you communicate detection coverage to leadership?", "With an ATT&CK-based coverage map showing which techniques are detected, which have data only, and which are gaps, plus a prioritised plan and the business risk of the top gaps, in plain language."]],
- x: ["Untested rules that may not actually fire", "No ATT&CK mapping, so coverage can't be shown"],
- d: "You've produced a tested, ATT&CK-mapped set of detections for your own attacks, managed as code.",
- min: 120
+ m: "Prove it on your own network: break what's weak, then harden it so the same attack fails.",
+ e: "Your project is a before/after on your OWN home Wi-Fi (or an isolated lab AP you own): assess it (encryption, passphrase strength, WPS, firmware, segmentation), demonstrate one weakness safely (e.g. that a deliberately weak passphrase you set falls to an offline crack), then harden it (WPA3 or strong WPA2 passphrase, WPS off, firmware updated, guest VLAN) and show the attack no longer works. Write it up with the findings and the fixes, the same attack-and-defence structure you'll use professionally.",
+ k: ["A before/after assessment of your OWN wireless network", "Demonstrate one weakness safely, on your own AP", "Harden: WPA3/strong passphrase, WPS off, firmware, segmentation", "Show the attack fails after hardening", "Write-up pairs each finding with its fix"],
+ t: ["Assess your own Wi-Fi: encryption, passphrase, WPS, firmware, segmentation", "Set a deliberately weak passphrase and show it cracks offline (your AP only)", "Harden the network per your checklist", "Re-test and confirm the weakness is closed", "Write a short report: findings, evidence, fixes"],
+ note: "This project runs only on a wireless network you own. Restore your normal strong configuration when finished.",
+ q: [["What does a wireless hardening checklist include?", "WPA3 (or WPA2 with a long random passphrase), WPS disabled, router firmware updated, default admin credentials changed, a segmented guest network, and Protected Management Frames (802.11w) enabled where supported."],
+     ["Why structure the project as attack-then-defence?", "Because demonstrating a weakness and then proving the fix closes it is exactly how a professional assessment delivers value, it turns a finding into verified, actionable remediation."]],
+ x: ["Running any part of this against a network you don't own", "Leaving your network on the deliberately weak settings afterwards"],
+ d: "You've assessed, broken (safely, on your own AP) and hardened your own Wi-Fi, with a written before/after.",
+ min: 110
 }
 };
