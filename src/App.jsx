@@ -10,8 +10,8 @@ import { Bank, Glossary, Library, Rules, SectionHead, Summary } from "./componen
 // Each track's lessons are a separate chunk, loaded the first time the track is opened.
 const TRACKS = [
   { id: "mern", label: "MERN Developer", sub: "91 days · beginner friendly", title: "Zero to MERN Developer", load: () => import("./tracks/mern/index.jsx") },
-  { id: "ai", label: "AI Engineer", sub: "54 weeks · 338 days", title: "Zero to AI Engineer", load: () => import("./tracks/ai/index.jsx") },
-  { id: "cyber", label: "Cyber Security", sub: "24-week masterclass · 168 days", title: "Zero to Ethical Hacker", load: () => import("./tracks/cyber/index.jsx") },
+  { id: "ai", label: "AI Engineer", sub: "24 weeks · 151 days", title: "Zero to Agentic AI Engineer", load: () => import("./tracks/ai/index.jsx") },
+  { id: "cyber", label: "Cyber Security", sub: "17 weeks · 119 days", title: "Zero to Ethical Hacker", load: () => import("./tracks/cyber/index.jsx") },
 ];
 const BY_ID = Object.fromEntries(TRACKS.map((t) => [t.id, t]));
 const PREF_KEY = "zero-to-x-track";
