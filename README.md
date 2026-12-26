@@ -1,11 +1,10 @@
-# Zero to MERN Developer · Zero to AI Engineer · Zero to Ethical Hacker
+# Zero to AI Engineer · Zero to Ethical Hacker
 
-Three free, day-by-day learning paths in one React app. A toggle at the top switches between them, and each path saves its own progress in your browser.
+Two free, day-by-day learning paths in one React app. A toggle at the top switches between them, and each path saves its own progress in your browser.
 
 | Path | Length | Who it's for |
 |---|---|---|
-| **Zero to MERN Developer** (default) | 13 weeks · **91 daily lessons** (about 90 days, or 60 on the fast track) | People with **no coding background** who want to become full-stack web developers |
-| **Zero to Agentic AI Engineer** | 24 weeks · 151 daily lessons | A focused path to mastering agentic AI engineering: Python foundations, LLMs and RAG, the agentic core (tools, memory, MCP), multi-agent systems, reliable agents, shipping, and agent/LLM security |
+| **Zero to Agentic AI Engineer** (default) | 24 weeks · 151 daily lessons | A focused path to mastering agentic AI engineering: Python foundations, LLMs and RAG, the agentic core (tools, memory, MCP), multi-agent systems, reliable agents, shipping, and agent/LLM security |
 | **Zero to Ethical Hacker** (Cyber Security) | 17 weeks · **119 daily lessons** | A hands-on ethical-hacking path, taught the legal way (labs-only): recon, web, system exploitation, Active Directory, wireless and mobile (Android & iOS) hacking, with every attack paired with its fix |
 
 ## Every day's lesson includes
@@ -15,26 +14,10 @@ Three free, day-by-day learning paths in one React app. A toggle at the top swit
 - **Key concepts:** the handful of ideas to remember
 - **Hands-on task:** step-by-step things to build or try
 - **Starter code:** copy-ready code for most topics
-- **Interview questions:** 2–3 likely questions with model answers (238 for MERN, 578 for AI)
+- **Interview questions:** 2–3 likely questions with model answers (264 for AI, 251 for Cyber Security)
 - **Common mistakes:** what trips people up
 - **You're done when:** a clear finish line
 - **Learn from:** the best free resources for that week
-
-## Zero to MERN Developer
-
-Written for complete beginners. Lessons start with "how does a website work?" and explain every new idea with everyday examples (a restaurant for the stack, labelled jars for variables, a concert wristband for login tokens). A **jargon buster** explains 30 common terms in plain English.
-
-| Phase | Topic | Weeks | Days |
-|---|---|---|---|
-| 1 | Web Foundations: how the web works, HTML, CSS, Flexbox, Grid, responsive design, terminal, Git, GitHub, deploying | 1–3 | 1–21 |
-| 2 | JavaScript: variables, conditions, loops, functions, arrays, objects, the DOM, events, localStorage, modern JS, async/await, APIs | 4–6 | 22–42 |
-| 3 | React: components, props, state, forms, useEffect, React Router, Tailwind, custom hooks, Context, useReducer, deploying on Vercel | 7–9 | 43–63 |
-| 4 | Backend: Node, npm, HTTP, Express, REST APIs, MongoDB Atlas, Mongoose, bcrypt, JWT auth, validation, CORS, Helmet, rate limiting | 10–12 | 64–84 |
-| 5 | Full-stack MERN & job ready: connect React to the API, auth screens, full CRUD, deploy on Vercel + Render + Atlas, portfolio, resume, interview prep | 13 | 85–91 |
-
-Projects you build along the way: an About Me site, a responsive portfolio (live on GitHub Pages), console games, a to-do app, a weather app, a flashcard app, a movie search app, a shopping cart, a notes REST API with MongoDB, a secure auth API, and a **capstone MERN expense tracker** with login, live on the internet.
-
-**Pace:** Steady is 90 days at about 1.5 hours a day. Fast track is 60 days at about 2.5 hours a day (three lessons every two days).
 
 ## Zero to Ethical Hacker (Cyber Security)
 
@@ -72,10 +55,10 @@ Every sensitive lesson carries a "Stay legal" note; the roadmap page shows a leg
 
 ## Features
 
-- A track toggle at the top: **MERN Developer** first, then **AI Engineer**, then **Cyber Security**. The app remembers your last choice
+- A track toggle at the top: **AI Engineer** first, then **Cyber Security**. The app remembers your last choice
 - A "Today" card that opens your next unfinished day's lesson
 - Every lesson is its own routed page (no popups or dialogs), with previous/next day buttons, arrow-key navigation, a back-to-roadmap link, and "Mark day complete"
-- Fully route-based: the roadmap, each track and every day are URLs (`/#mern`, `/#cyber/day-150`, `/#ai/day-42`); old `/#day-42` links still open the AI track
+- Fully route-based: the roadmap, each track and every day are URLs (`/#ai`, `/#cyber/day-100`, `/#ai/day-42`); old `/#day-42` links still open the AI track
 - An interview question bank per track, with search and phase filters
 - Progress tracking by day, week and phase, saved separately for each track
 - "Mark week done" to skip topics you already know
@@ -107,9 +90,8 @@ src/
 ├── lib/track.js            # derives days/weeks from a track, progress hook
 ├── styles.css
 └── tracks/
-    ├── mern/               # index.jsx (copy, diagram, glossary), roadmap.js, lessons/p1–p5.js
-    ├── ai/                 # index.jsx, roadmap.js, lessons/p1–p11.js
-    └── cyber/              # index.jsx (legal banner, lifecycle diagram, glossary), roadmap.js, lessons/p1–p13.js
+    ├── ai/                 # index.jsx, roadmap.js, lessons/p1–p5.js, drills/w1–w5.js
+    └── cyber/              # index.jsx (legal banner, lifecycle diagram, glossary), roadmap.js, lessons/p1–p9.js
 ```
 
 Each track is loaded only when it's opened, so visitors to one path don't download the other's lessons.

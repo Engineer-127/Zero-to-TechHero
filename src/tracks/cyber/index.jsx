@@ -19,7 +19,7 @@ const STEPS = [
 
 function CyberMap() {
   return (
-    <div className="mern-map">
+    <div className="flow-map">
       <div className="lab-note" role="note">
         <b>⚖ The one rule, on every step:</b> only ever test systems you own or are given written permission to test.
         Everything in this path happens on your own lab VMs and devices, official training labs (TryHackMe, Hack The Box,

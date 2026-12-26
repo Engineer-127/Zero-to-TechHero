@@ -6,10 +6,9 @@ import LessonPage from "./components/LessonPage.jsx";
 import { DrillBank } from "./components/Drills.jsx";
 import { Bank, Glossary, Library, Rules, SectionHead, Summary } from "./components/Sections.jsx";
 
-// MERN comes first in the switch and is the default track.
+// The first track is the default.
 // Each track's lessons are a separate chunk, loaded the first time the track is opened.
 const TRACKS = [
-  { id: "mern", label: "MERN Developer", sub: "91 days · beginner friendly", title: "Zero to MERN Developer", load: () => import("./tracks/mern/index.jsx") },
   { id: "ai", label: "AI Engineer", sub: "24 weeks · 151 days", title: "Zero to Agentic AI Engineer", load: () => import("./tracks/ai/index.jsx") },
   { id: "cyber", label: "Cyber Security", sub: "17 weeks · 119 days", title: "Zero to Ethical Hacker", load: () => import("./tracks/cyber/index.jsx") },
 ];
@@ -21,8 +20,8 @@ export default function App() {
   const [route, setRoute] = useState(() => {
     const h = parseHash();
     if (h && BY_ID[h.track]) return h;
-    const fromPref = readPref(PREF_KEY, "mern");
-    return { track: BY_ID[fromPref] ? fromPref : "mern", day: null };
+    const fromPref = readPref(PREF_KEY, TRACKS[0].id);
+    return { track: BY_ID[fromPref] ? fromPref : TRACKS[0].id, day: null };
   });
   const meta = BY_ID[route.track];
   const [track, setTrack] = useState(() => loaded[route.track] || null);
@@ -110,15 +109,13 @@ function Roadmap({ track, progress }) {
     });
   }
 
-  const isMern = track.id === "mern";
   const TrackMap = track.Map;
 
   return (
     <div className="wrap">
       <header>
         <div className="eyebrow">
-          {track.total} daily lessons · {track.questionCount} interview questions ·{track.drillCount > 0 && ` ${track.drillCount} coding drills ·`} {isMern ? "about 90 days" : `${track.weeks.length} weeks`} · {track.PHASES.length} phases
-          {isMern && " · no coding background needed"}
+          {track.total} daily lessons · {track.questionCount} interview questions ·{track.drillCount > 0 && ` ${track.drillCount} coding drills ·`} {track.weeks.length} weeks · {track.PHASES.length} phases
         </div>
         <h1>{track.title} <span className="arrow">→</span></h1>
         <p className="lede">{track.lede}</p>
